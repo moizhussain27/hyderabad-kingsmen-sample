@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hyderabad Kingsmen | The crown is made</title>
+<meta name="description" content="Hyderabad Kingsmen: a first PSL season that began with four defeats and ended in the final. Sample homepage by Moiz Hussain, not the official site.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0706">
+<meta property="og:title" content="Hyderabad Kingsmen | The crown is made">
+<meta property="og:description" content="Four defeats, seven wins, one final. A sample homepage by Moiz Hussain.">
+<meta property="og:image" content="https://moizhussain27.github.io/hyderabad-kingsmen-sample/img/share.jpg"><meta property="og:url" content="https://moizhussain27.github.io/hyderabad-kingsmen-sample/"><meta property="og:type" content="website">
+<link rel="icon" href="img/crest-s.webp">
+<link rel="preload" href="img/grenze.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Grenze;src:url(img/grenze.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Familjen;src:url(img/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--k:#0b0706;--w:#f1f2f1;--g:#eda52f;--m:#5c0f1d;--pad:clamp(18px,3.4vw,56px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--k);-webkit-text-size-adjust:100%}
+body{font:500 17px/1.45 Familjen,system-ui,sans-serif;color:var(--w);background:var(--k);overflow-x:clip}
+h1,h2,h3,.big,.disp{font-family:Grenze,Georgia,serif;font-weight:900;text-transform:uppercase;line-height:.8;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.sc dd,.names,.pick b{font-variant-numeric:lining-nums}
+img{display:block;max-width:100%}a{color:inherit}ul,ol{list-style:none;padding:0}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--g);outline-offset:4px}
+.skip{position:fixed;left:12px;top:-80px;z-index:99;background:var(--w);color:#000;padding:10px 16px}.skip:focus{top:12px}
+.dim{opacity:.7}.fine{opacity:.75;font-size:15px}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);pointer-events:none}
+header a{pointer-events:auto;text-decoration:none}
+header img{height:64px;width:auto;filter:drop-shadow(0 2px 8px #0008)}
+header nav{display:flex;gap:26px;font-weight:600;font-size:15px;color:var(--nav,#fff);transition:color .3s}
+header nav a{padding:10px 0}header nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* forge */
+.forge{position:relative;background:var(--k)}
+.stage{position:relative;overflow:hidden;min-height:100svh}
+.name{position:absolute;inset:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:9.5vh var(--pad) 10.5vh;text-align:center;pointer-events:none}
+.name span{display:block;white-space:nowrap}
+.name .a{font-size:min(16.75vw,47vh);background:linear-gradient(#ffe08a 12%,#f0b142 46%,#b96f27 46.5%,#8d4d18 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.name .b{font-size:min(19.3vw,54vh);background:linear-gradient(#eef3f6 12%,#b9c4cb 50%,#7d8789 50.5%,#59615f 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:3;pointer-events:none}
+.flat{position:absolute;left:50%;top:50vh;height:min(62vh,130vw);width:auto;transform:translate(-50%,-50%);z-index:2}
+.lead{position:absolute;z-index:4;left:var(--pad);right:var(--pad);top:calc(100svh - 48px);display:flex;justify-content:space-between;gap:20px;font-weight:600}
+.ms{padding-top:100svh}
+.m{position:relative;padding:60px var(--pad);border-top:1px solid #ffffff26;overflow:hidden}
+.m .big{display:block;font-size:26vw;color:#2c201b}.m.won .big{color:var(--g)}
+.m h3{font-size:clamp(36px,5.4vw,88px);line-height:.86;max-width:8em;text-wrap:balance}
+.k{font-weight:600;color:var(--g);margin-bottom:12px}.res{margin-top:14px;font-size:19px;max-width:22em}
+.sc{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}.sc dt{font-size:15px;opacity:.75}.sc dd{margin:0;font:900 clamp(30px,3.1vw,52px)/.9 Grenze,serif}
+.hero-p{width:min(60vw,380px);height:auto}
+.ticks,.jump{display:none}
+.done{padding:90px var(--pad)}.done h2{font-size:clamp(64px,13vw,220px)}.done p{max-width:25em;font-size:20px;margin-top:18px}.done h2 em{font-style:normal;color:var(--g)}
+
+.live .forge{height:1180vh}
+.live .ms{padding:0}
+.live .stage{position:sticky;top:0;height:100vh;height:100svh}
+.live .stage canvas{display:block}.live .flat{transition:opacity .4s}.live.gl .flat{opacity:0}
+.live .m{position:absolute;inset:0;border:0;padding:0;visibility:hidden;opacity:0;transition:opacity .22s,visibility 0s .22s}
+.live .m.on{visibility:visible;opacity:1;transition:opacity .22s}
+.live .m .big{position:absolute;left:50%;top:44%;font-size:min(43vw,92vh);line-height:.7;transform:translate(-50%,-50%) scale(1.08);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.live .m.on .big{transform:translate(-50%,-50%)}
+.live .m.lost .big{color:#231814}.live .m.won .big{color:#4a140d;transition:color .25s,transform .6s cubic-bezier(.2,.9,.2,1)}.live .m.won.hit .big{color:#b4330f}
+.live .hero-p{position:absolute;z-index:4;right:max(0px,2vw);bottom:0;width:auto;height:min(78vh,52vw);transform:translate(30%,0);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.2,1),opacity .2s}
+.live .m.hit .hero-p{transform:none;opacity:1}
+.live .mi{position:absolute;z-index:4;left:var(--pad);top:17vh;max-width:40vw}
+.live .sc{position:absolute;z-index:4;left:var(--pad);bottom:9.5vh;margin:0;flex-direction:column;gap:12px}
+.live .ticks{display:flex;gap:5px;position:absolute;z-index:6;left:var(--pad);right:var(--pad);bottom:22px;opacity:0;transition:opacity .3s}.live .ticks.on{opacity:1}
+.ticks i{flex:1;height:5px;background:#ffffff2e;position:relative;overflow:hidden}.ticks i::after{content:"";position:absolute;inset:0;background:#8b8f92;transform:scaleX(var(--v,0));transform-origin:0 0}.ticks i.w::after{background:var(--g)}
+.live .jump{display:block;position:absolute;z-index:7;right:var(--pad);bottom:38px;font-weight:600;font-size:15px;opacity:0;visibility:hidden;text-shadow:0 0 8px #000}.live .jump.on{opacity:1;visibility:visible}
+.live .done{display:flex;position:absolute;z-index:5;inset:0;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 var(--pad) 9vh;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.live .done h2{font-size:min(8.2vw,17vh);line-height:.84}
+.live .done.on{opacity:1;visibility:visible;transition:opacity .5s}
+
+/* marsh */
+.marsh{background:var(--w);color:#0b0706;--navc:#0b0706}
+.mw{position:relative;min-height:100vh;overflow:hidden;padding:110px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between}
+.mw h2 span{display:block}
+.mw .disp{font-size:min(29.9vw,72vh);line-height:.7;margin:.08em -.03em .1em;white-space:nowrap}
+.mw .first{font-size:min(9vw,18vh);line-height:.8}
+.mt{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px 5vw;align-items:end}
+.mt h3{font-size:clamp(30px,3.6vw,60px);line-height:.88}
+.plates{display:none}
+.live .marsh{height:270vh}.live .mw{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
+.live .plates{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.plates g{will-change:transform}
+
+/* window */
+.win{background:var(--m);padding:16vh var(--pad) 14vh}
+.win h2{font-size:clamp(62px,14.4vw,250px)}
+.cal{margin:9vh 0 0}
+.days{display:flex;gap:clamp(1px,.28vw,5px);height:clamp(150px,30vh,300px)}
+.days i{flex:1;position:relative;--o:1}
+.days i::before,.days i::after{content:"";position:absolute;left:0;right:0;height:48%;transform:scaleY(var(--o));transition:transform .45s cubic-bezier(.2,.9,.2,1)}
+.days i.p::before{top:0;background:var(--g);transform-origin:50% 100%}.days i.q::after{bottom:0;background:#b4707a;transform-origin:50% 0}
+.days i.p.q::after{background:var(--w)}
+.live .days i{--o:0}.live .days i.up{--o:1}
+.lab{display:flex;justify-content:space-between;gap:20px;font-weight:600;padding:12px 0}.lab.r{justify-content:flex-end;text-align:right}
+.lab b{color:var(--g)}
+.pick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:5vw;margin-top:16vh;align-items:start}
+.pick>div{position:sticky;top:110px}.pick h3{font-size:clamp(48px,6.6vw,116px)}.pick>div p{margin-top:22px;max-width:24em}
+.pick li{border-top:2px solid #ffffff38;padding:18px 0 22px;display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:end}
+.pick li b{grid-column:1/-1;font:900 clamp(40px,6vw,104px)/.84 Grenze,serif;text-transform:uppercase;letter-spacing:-.02em}
+.pick li em{font-style:normal;font-weight:700;text-align:right}.pick li span{opacity:.85}
+.pick li.us b{color:var(--g)}
+
+/* crown your king */
+.king{background:var(--g);color:#150b04;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2vw;min-height:100vh;padding:0 var(--pad);--navc:#150b04;overflow:clip}
+.pose{position:relative;align-self:end;margin-top:20vh;max-width:min(46vw,74vh);width:100%;justify-self:center}
+.pose .who{width:100%;height:auto}.pose .cr{position:absolute;left:50.8%;top:4.6%;width:33%;height:auto;transform:translate(-50%,-78%);filter:drop-shadow(0 8px 6px #5a2c0066)}
+.drop .cr{animation:drop .85s cubic-bezier(.3,0,.6,1) both}.drop .who{animation:nod .85s both}
+@keyframes drop{0%{transform:translate(-50%,-340%) rotate(-24deg)}46%{transform:translate(-50%,-74%) rotate(5deg)}64%{transform:translate(-50%,-112%) rotate(-5deg);animation-timing-function:cubic-bezier(.4,0,.8,1)}82%{transform:translate(-50%,-76%) rotate(1.5deg)}100%{transform:translate(-50%,-78%)}}
+@keyframes nod{0%,44%{transform:none}52%{transform:translateY(1.4%)}70%,100%{transform:none}}
+.kt{padding:13vh 0 6vh;align-self:center}.kt h2{font-size:clamp(56px,min(8.4vw,15vh),164px)}.kt>p{margin:16px 0 20px;max-width:27em}
+.names{display:flex;flex-wrap:wrap;gap:2px 16px}
+.names button{font:900 clamp(21px,min(2.1vw,3.5vh),40px)/1 Grenze,serif;text-transform:uppercase;padding:5px 0;opacity:.72;transition:opacity .15s}
+.names button:hover{opacity:1}.names button[aria-pressed=true]{opacity:1;background:#150b04;color:var(--g);padding:5px 10px;margin:0 -2px}
+.king :focus-visible{outline-color:#150b04}
+.save{margin-top:22px;background:#150b04;color:#fff;font-weight:700;padding:16px 24px;min-height:52px}.save:hover{background:var(--m)}
+
+/* drones */
+.sky{position:relative;background:#0a0504;overflow:hidden}
+.sw{position:relative;min-height:100vh;overflow:hidden}
+.city{position:absolute;left:50%;bottom:0;width:max(100%,160vh);max-width:none;transform:translateX(-50%);transform-origin:50% 100%}
+.sw canvas{position:absolute;inset:0;width:100%;height:100%}
+.still-crest{position:absolute;left:50%;top:9vh;height:56vh;width:auto;transform:translateX(-50%)}
+.st{position:absolute;left:var(--pad);right:var(--pad);bottom:7vh;display:flex;justify-content:space-between;align-items:end;gap:30px;z-index:2;text-shadow:0 1px 14px #000}
+.st h2{font-size:clamp(50px,8vw,150px)}.st p{max-width:22em}
+.live .sky{height:240vh;overflow:visible}.live .sw{position:sticky;top:0;height:100vh;height:100svh}.live .still-crest{display:none}
+
+/* sound */
+.snd{background:var(--w);color:#0b0706;padding:15vh 0 15vh var(--pad);--navc:#0b0706}
+.snd h2{font-size:clamp(60px,12.6vw,224px);color:var(--m)}
+.snd .row{display:grid;grid-template-columns:7fr 4fr;gap:3vw;margin-top:7vh;align-items:end}
+.snd a{display:block;text-decoration:none;font-weight:600}.snd a img{width:100%;height:auto;transition:transform .5s}.snd a div{overflow:hidden}.snd a:hover img{transform:scale(1.03)}.snd a p{padding:14px var(--pad) 0 0}
+.snd a:nth-child(2){padding-right:var(--pad)}
+
+footer{position:relative;background:var(--k);padding:17vh var(--pad) 34px;overflow:hidden}
+footer .cr{width:clamp(130px,17vw,290px);height:auto;margin:0 0 -1.2vw 1vw;transform:rotate(-7deg)}
+footer h2{font-size:clamp(66px,17.4vw,320px);color:var(--g)}
+footer .fl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin-top:9vh;align-items:end}
+footer ul{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:600}footer ul a{display:inline-block;padding:10px 0}
+.smp{font-size:14.5px;opacity:.78;max-width:46em}
+
+@media(max-width:760px){
+ body{font-size:16px}header img{height:54px}header nav{gap:18px}header nav .x{display:none}
+ .name{padding:13vh 12px 13vh}.name .a{font-size:16.6vw}.name .b{font-size:19.1vw}
+ .lead{font-size:15px;display:block;top:calc(100svh - 46px)}.lead span+span{display:none}
+ .live .m .big{top:36%;font-size:54vw}
+ .live .mi{top:13vh;max-width:none;right:var(--pad)}.m h3{font-size:clamp(36px,11.5vw,56px)}.res{font-size:16px;margin-top:10px}.k{margin-bottom:8px}
+ .live .hero-p{height:min(40vh,88vw);right:-13vw;bottom:0}
+ .live .sc{bottom:58px;gap:9px}.sc dd{font-size:32px}.sc dt{font-size:14px}
+ .live .m.won .sc{text-shadow:0 1px 8px #000}
+ .live .jump{display:none}
+ .live .done{padding-bottom:9vh}.live .done h2{font-size:min(14.4vw,10vh)}.done p{font-size:17px}
+ .mt{grid-template-columns:1fr;gap:14px}.mw{padding-top:96px;padding-bottom:28px}.mw .first{font-size:17vw}.mw .disp{font-size:29.6vw;margin-top:.12em}.mw h2{margin:auto 0}.mt h3{font-size:34px}
+ .win h2{font-size:18.6vw}.days{gap:1px;height:170px}.pick{grid-template-columns:1fr;margin-top:11vh}.pick>div{position:static}.pick h3{font-size:17vw}.pick li b{font-size:11.6vw}
+ .lab{font-size:14.5px}
+ .king{display:flex;flex-direction:column;gap:0;padding-top:13vh}.kt{display:contents}.kt h2{font-size:21vw;order:-3}.kt>p{order:-2;margin:16px 0 0}.pose{margin-top:26vw;max-width:min(86vw,52vh);align-self:center}.names{order:2;background:var(--k);color:var(--w);margin:0 calc(var(--pad)*-1);padding:26px var(--pad) 22px;gap:0 18px}.names button{font-size:27px;padding:9px 0;opacity:.85}.names button[aria-pressed=true]{background:var(--g);color:#150b04;padding:9px 10px}.save{order:3;margin:0 calc(var(--pad)*-1);background:var(--m);min-height:64px;text-align:left;padding:16px var(--pad)}
+ .st{display:block;bottom:6vh}.st h2{font-size:17vw}.st p{margin-top:14px}.city{width:190vh}
+ .snd{padding-top:11vh}.snd h2{font-size:16.4vw}.snd .row{grid-template-columns:1fr;gap:34px}.snd a:nth-child(2){padding:0 0 0 18vw}
+ footer h2{font-size:18.6vw}
+}
+@media(max-height:560px) and (min-width:761px){.live .mi{top:80px}.m h3{font-size:38px}.sc dd{font-size:26px}.sc dt{font-size:13px}.live .sc{bottom:40px;gap:22px;flex-direction:row}header img{height:48px}.mw{padding-top:60px;padding-bottom:14px}.mw .first{font-size:14vh}.mt h3{font-size:28px}.mt p{font-size:15px}.mw .disp{font-size:min(29.9vw,44vh)}}
+.sc dd,.names button,.pick li b{font-variant-numeric:lining-nums}
+@media(max-width:760px) and (max-height:480px){.live .mi{top:66px;max-width:60vw}.m h3{font-size:30px}.live .sc{flex-direction:row;gap:18px;bottom:36px}.sc dd{font-size:24px}.live .hero-p{height:66vh;right:0}.live .m .big{top:46%;font-size:40vw}.mw{padding-top:58px;padding-bottom:10px}.mw h2{margin:0}.mw .first{font-size:13vh}.mw .disp{font-size:40vh}.mt{grid-template-columns:1fr 1.5fr}.mt h3{font-size:22px}.mt p{font-size:13px;line-height:1.3}.mt p+p{display:none}.name{padding:20vh 12px 14vh}.name .a,.name .b{font-size:15vw}.live .done h2{font-size:9vw}.live .done{padding-bottom:5vh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#marsh">Skip to content</a>
+<header><a href="#top" aria-label="Hyderabad Kingsmen, top of page"><img src="img/crest-s.webp" width="192" height="256" alt="Hyderabad Kingsmen crest"></a>
+<nav aria-label="Main"><a href="#marsh">Marsh</a><a class="x" href="#window">PSL v IPL</a><a href="#king">Squad</a><a href="#home">Home</a></nav></header>
+<main id="top">
+<section class="forge" aria-label="The first season">
+ <div class="stage">
+  <h1 class="name" aria-label="Hyderabad Kingsmen"><span class="a" aria-hidden="true">Hyderabad</span><span class="b" aria-hidden="true">Kingsmen</span></h1>
+  <img class="flat" src="img/crest.webp" width="900" height="1200" alt="">
+  <p class="lead"><span>Season one began with four defeats.</span><span>Scroll to forge the crown</span></p>
+  <ol class="ms"><li class="m lost"><b class="big" aria-hidden="true">Lost</b>
+<div class="mi"><p class="k">Match 1, 26 March</p><h3>Cold iron.</h3><p class="res">Lost by 69 runs to Lahore Qalandars</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>130</dd></div><div><dt>Lahore Qalandars</dt><dd>199/6</dd></div><div><dt>Marnus Labuschagne</dt><dd>26 (22)</dd></div></dl></li>
+<li class="m lost"><b class="big" aria-hidden="true">Lost</b>
+<div class="mi"><p class="k">Match 2, 29 March</p><h3>Still cold.</h3><p class="res">Lost by 40 runs to Quetta Gladiators</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>134/8</dd></div><div><dt>Quetta Gladiators</dt><dd>174/8</dd></div><div><dt>Riley Meredith</dt><dd>3 for 38</dd></div></dl></li>
+<li class="m lost"><b class="big" aria-hidden="true">Lost</b>
+<div class="mi"><p class="k">Match 3, 1 April</p><h3>Made 225. Lost anyway.</h3><p class="res">Lost by 6 wickets to Multan Sultans</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>225/5</dd></div><div><dt>Multan Sultans</dt><dd>227/4</dd></div><div><dt>Maaz Sadaqat</dt><dd>62 (26)</dd></div></dl></li>
+<li class="m lost"><b class="big" aria-hidden="true">Lost</b>
+<div class="mi"><p class="k">Match 4, 8 April</p><h3>Four played. Four lost.</h3><p class="res">Lost by 4 wickets to Peshawar Zalmi</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>145</dd></div><div><dt>Peshawar Zalmi</dt><dd>146/6</dd></div><div><dt>Kusal Perera</dt><dd>58 (35)</dd></div></dl></li>
+<li class="m won"><b class="big" aria-hidden="true">Won</b><img class="hero-p" src="img/p-hunain-shah.webp" width="640" height="800" alt="Hunain Shah in the Hyderabad Kingsmen kit" loading="lazy">
+<div class="mi"><p class="k">Match 5, 11 April</p><h3>The first blow.</h3><p class="res">Won by 4 wickets against Karachi Kings</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>189/6</dd></div><div><dt>Karachi Kings</dt><dd>188/8</dd></div><div><dt>Hunain Shah</dt><dd>3 for 19</dd></div></dl></li>
+<li class="m won"><b class="big" aria-hidden="true">Won</b><img class="hero-p" src="img/p-marnus-labuschage.webp" width="640" height="800" alt="Marnus Labuschagne in the Hyderabad Kingsmen kit" loading="lazy">
+<div class="mi"><p class="k">Match 6, 12 April</p><h3>Again, a day later.</h3><p class="res">Won by 6 wickets against Islamabad United</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>157/4</dd></div><div><dt>Islamabad United</dt><dd>153/9</dd></div><div><dt>Marnus Labuschagne</dt><dd>61* (53)</dd></div></dl></li>
+<li class="m won"><b class="big" aria-hidden="true">Won</b><img class="hero-p" src="img/p-irfan-khan-niazi.webp" width="640" height="800" alt="Irfan Khan Niazi in the Hyderabad Kingsmen kit" loading="lazy">
+<div class="mi"><p class="k">Match 7, 16 April</p><h3>Three in a row.</h3><p class="res">Won by 5 wickets against Rawalpindiz</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>123/5</dd></div><div><dt>Rawalpindiz</dt><dd>121/9</dd></div><div><dt>Irfan Khan Niazi</dt><dd>34* (29)</dd></div></dl></li>
+<li class="m won"><b class="big" aria-hidden="true">Won</b><img class="hero-p" src="img/p-usman-khan.webp" width="640" height="800" alt="Usman Khan in the Hyderabad Kingsmen kit" loading="lazy">
+<div class="mi"><p class="k">Match 8, 22 April</p><h3>A hundred for Usman.</h3><p class="res">Won by 4 wickets against Multan Sultans</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>214/6</dd></div><div><dt>Multan Sultans</dt><dd>213/7</dd></div><div><dt>Usman Khan</dt><dd>101 (47)</dd></div></dl></li>
+<li class="m lost"><b class="big" aria-hidden="true">Lost</b>
+<div class="mi"><p class="k">Match 9, 24 April</p><h3>All out for 80.</h3><p class="res">Lost by 8 wickets to Islamabad United</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>80</dd></div><div><dt>Islamabad United</dt><dd>83/2</dd></div><div><dt>Mohammad Ali</dt><dd>2 for 29</dd></div></dl></li>
+<li class="m won"><b class="big" aria-hidden="true">Won</b><img class="hero-p" src="img/p-glenn-maxwell.webp" width="640" height="800" alt="Glenn Maxwell in the Hyderabad Kingsmen kit" loading="lazy">
+<div class="mi"><p class="k">Match 10, 26 April</p><h3>So they made 244.</h3><p class="res">Won by 108 runs against Rawalpindiz</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>244/5</dd></div><div><dt>Rawalpindiz</dt><dd>136</dd></div><div><dt>Glenn Maxwell</dt><dd>70 (37)</dd></div></dl></li>
+<li class="m won"><b class="big" aria-hidden="true">Won</b><img class="hero-p" src="img/p-maaz-sadaqat.webp" width="640" height="800" alt="Maaz Sadaqat in the Hyderabad Kingsmen kit" loading="lazy">
+<div class="mi"><p class="k">Eliminator 1, 29 April</p><h3>Knockouts now.</h3><p class="res">Won by 8 wickets against Multan Sultans</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>162/2</dd></div><div><dt>Multan Sultans</dt><dd>159/9</dd></div><div><dt>Maaz Sadaqat</dt><dd>64* (33)</dd></div></dl></li>
+<li class="m won"><b class="big" aria-hidden="true">Won</b><img class="hero-p" src="img/p-usman-khan.webp" width="640" height="800" alt="Usman Khan in the Hyderabad Kingsmen kit" loading="lazy">
+<div class="mi"><p class="k">Eliminator 2, 1 May</p><h3>Two runs. That close.</h3><p class="res">Won by 2 runs against Islamabad United</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>186/5</dd></div><div><dt>Islamabad United</dt><dd>184/7</dd></div><div><dt>Usman Khan</dt><dd>61* (30)</dd></div></dl></li>
+<li class="m lost"><b class="big" aria-hidden="true">Lost</b>
+<div class="mi"><p class="k">The final, 3 May</p><h3>One win short.</h3><p class="res">Lost by 5 wickets to Peshawar Zalmi</p></div>
+<dl class="sc"><div><dt>Hyderabad</dt><dd>129</dd></div><div><dt>Peshawar Zalmi</dt><dd>130/5</dd></div><div><dt>Saim Ayub</dt><dd>54 (50)</dd></div></dl></li>
+</ol>
+  <canvas aria-hidden="true"></canvas>
+  <div class="done"><h2>The crown is made.<br><em>Nobody has worn it.</em></h2><p>Seven wins and a final, in the club’s first year. Season two starts 18 March 2027.</p></div>
+  <div class="ticks" aria-hidden="true"><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="l"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="l"></i></div>
+  <a class="jump" href="#marsh">Skip the season</a>
+ </div>
+</section>
+
+<section class="marsh" id="marsh"><div class="mw">
+ <h2><span class="first">Mitchell</span><span class="disp">Marsh</span></h2>
+ <div class="mt"><h3>Left the IPL. Signed for Hyderabad.</h3><p>The Australia all-rounder retired from the IPL in December 2026. The Kingsmen announced him on 14 December, on a three-year deal.</p><p>“My decision was made for family reasons.”<br><span class="dim">Marsh, on leaving the IPL</span></p></div>
+ <svg class="plates" viewBox="700 1180 1242 1580" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="d" x1="0" x2="1" y2="1"><stop stop-color="#ffd784"/><stop offset=".5" stop-color="#eda52f"/><stop offset="1" stop-color="#c47f27"/></linearGradient></defs>
+ <g data-d="-1,-.75,-16"><polygon points="1321,1230 1156,1230 1188,1481 773,1268 800,1520 1321,1785" fill="#a5661e"/></g><g data-d="1,-.75,16"><polygon points="1321,1230 1486,1230 1454,1481 1869,1268 1842,1520 1321,1785" fill="url(#d)"/></g><g data-d="-1,.85,14"><polygon points="816,1640 855,1967 950,2052 1192,2708 1128,1914 944,1792 941,1704" fill="#a5661e"/></g><g data-d="1,.85,-14"><polygon points="1826,1640 1787,1967 1692,2052 1450,2708 1514,1914 1698,1792 1701,1704" fill="url(#d)"/></g></svg>
+</div></section>
+
+<section class="win" id="window">
+ <h2>37 days.<br>Two leagues.</h2>
+ <div class="cal" role="img" aria-label="PSL 12 runs 18 March to 2 May 2027. The IPL is reported to run 27 March to 30 May 2027. They overlap for 37 days.">
+  <p class="lab"><span><b>PSL 12</b><br>18 March to 2 May</span></p>
+  <div class="days"><i class="p "></i><i class="p "></i><i class="p "></i><i class="p "></i><i class="p "></i><i class="p "></i><i class="p "></i><i class="p "></i><i class="p "></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="p q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i></div>
+  <p class="lab r"><span>IPL 2027<br>27 March to 30 May, as reported</span></p>
+ </div>
+ <div class="pick"><div><h3>They picked Pakistan.</h3><p>The two seasons overlap, so overseas players are having to choose. These six are signed up for the PSL.</p><p class="fine">As reported up to 20 December 2026.</p></div><ul><li class=us><b>Mitchell Marsh</b><span>Retired from the IPL</span><em>Hyderabad Kingsmen</em></li><li><b>Liam Livingstone</b><span>Retired from the IPL</span><em>Karachi Kings</em></li><li><b>Daryl Mitchell</b><span>Withdrew from the IPL auction</span><em>Lahore Qalandars</em></li><li><b>Jake Fraser-McGurk</b><span>Withdrew from the IPL auction</span><em>Multan Sultans</em></li><li><b>Mark Chapman</b><span>Withdrew from the IPL auction</span><em>Islamabad United</em></li><li><b>Sikandar Raza</b><span>Declined a late IPL invitation</span><em>Lahore Qalandars</em></li></ul></div>
+</section>
+
+<section class="king" id="king">
+ <div class="pose"><img class="who" src="img/p-usman-khan.webp" width="640" height="800" alt="Usman Khan" loading="lazy"><img class="cr" src="img/crown.webp" width="900" height="560" alt="" loading="lazy"></div>
+ <div class="kt"><h2>Crown your king</h2><p>The class of 2026. Pick the player who deserves it, then save the card and start the argument.</p><div class="names" role="group" aria-label="Pick a player"><button type="button" data-p="marnus-labuschage" data-h="0.484,0.024,0.298" aria-pressed="false">Marnus Labuschagne</button> <button type="button" data-p="glenn-maxwell" data-h="0.488,0.031,0.269" aria-pressed="false">Glenn Maxwell</button> <button type="button" data-p="saim-ayub" data-h="0.502,0.031,0.284" aria-pressed="false">Saim Ayub</button> <button type="button" data-p="usman-khan" data-h="0.508,0.034,0.254" aria-pressed="true">Usman Khan</button> <button type="button" data-p="maaz-sadaqat" data-h="0.494,0.027,0.262" aria-pressed="false">Maaz Sadaqat</button> <button type="button" data-p="irfan-khan-niazi" data-h="0.506,0.034,0.28" aria-pressed="false">Irfan Khan Niazi</button> <button type="button" data-p="kusal-perera" data-h="0.478,0.033,0.289" aria-pressed="false">Kusal Perera</button> <button type="button" data-p="hunain-shah" data-h="0.507,0.03,0.289" aria-pressed="false">Hunain Shah</button> <button type="button" data-p="akif-javed" data-h="0.492,0.029,0.264" aria-pressed="false">Akif Javed</button> <button type="button" data-p="mohammad-ali" data-h="0.498,0.031,0.291" aria-pressed="false">Mohammad Ali</button> <button type="button" data-p="riley-meredith" data-h="0.496,0.034,0.255" aria-pressed="false">Riley Meredith</button> <button type="button" data-p="hassaan-khan" data-h="0.498,0.035,0.264" aria-pressed="false">Hassan Khan</button> <button type="button" data-p="asif-mehmood" data-h="0.497,0.033,0.249" aria-pressed="false">Asif Mehmood</button> <button type="button" data-p="shayan-jahangir" data-h="0.481,0.029,0.278" aria-pressed="false">Shayan Jahangir</button> <button type="button" data-p="sharjeel-khan" data-h="0.49,0.035,0.29" aria-pressed="false">Sharjeel Khan</button> <button type="button" data-p="saad-ali" data-h="0.499,0.043,0.245" aria-pressed="false">Saad Ali</button> <button type="button" data-p="hammad-azam" data-h="0.5,0.029,0.26" aria-pressed="false">Hammad Azam</button> <button type="button" data-p="rizwan-mehmood" data-h="0.482,0.035,0.312" aria-pressed="false">Rizwan Mehmood</button> <button type="button" data-p="tayyab-arif" data-h="0.473,0.036,0.271" aria-pressed="false">Tayyab Arif</button> <button type="button" data-p="ahmad-hussain" data-h="0.492,0.035,0.294" aria-pressed="false">Ahmed Hussain</button> </div><button class="save" type="button">Save Usman Khan’s card</button></div>
+</section>
+
+<section class="sky" id="home"><div class="sw">
+ <img class="city" src="img/city.webp" width="2160" height="870" alt="Hyderabad landmarks at night" loading="lazy">
+ <canvas aria-hidden="true"></canvas><img class="still-crest" src="img/crest.webp" width="900" height="1200" alt="" loading="lazy">
+ <div class="st"><h2>700 drones.<br>One name.</h2><p>In February 2026 about 700 drones drew the club’s name and crest over Niaz Stadium, Hyderabad. The ground holds 15,000.</p></div>
+</div></section>
+
+<section class="snd" id="sound"><h2>Sindh ji dharti, Hyderabad</h2><div class="row">
+ <a href="https://www.youtube.com/watch?v=xfrAF4RkOQQ" target="_blank" rel="noopener"><div><img src="img/v1.webp" width="1280" height="720" alt="Regional anthem cover, featuring Natasha Baig, Shuja Haider, Sahir Ali Bagga and Javed Arif" loading="lazy"></div><p>Watch the regional anthem</p></a>
+ <a href="https://www.youtube.com/watch?v=yiYLaFWvnWA" target="_blank" rel="noopener"><div><img src="img/v2.webp" width="1280" height="720" alt="Official anthem cover" loading="lazy"></div><p>Watch the official anthem</p></a></div></section>
+</main>
+<footer><img class="cr" src="img/crown.webp" width="900" height="560" alt="" loading="lazy"><h2>18 March.<br>Wear it.</h2>
+<div class="fl"><ul><li><a href="https://www.instagram.com/hhkingsmen/">Instagram</a></li><li><a href="https://www.facebook.com/share/1DAx7gqkCG/">Facebook</a></li><li><a href="https://x.com/HHKingsmen">X</a></li><li><a href="https://www.linkedin.com/company/hhkingsmen/">LinkedIn</a></li></ul>
+<p class="smp">Sample by Moiz Hussain. Not the official site. Crest, kit photos and artwork belong to Hyderabad Kingsmen. Results are from the 2026 PSL season; the PSL v IPL section follows press reports up to 20 December 2026.</p></div></footer>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),root=document.documentElement
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches
+
+/* crown your king */
+const pose=$('.pose'),who=$('.who'),cr=$('.pose .cr'),save=$('.save');let pick=$('.names [aria-pressed=true]')
+const head=b=>b.dataset.h.split(',').map(Number)
+const fitCrown=b=>{const[x,y,w]=head(b);cr.style.left=x*100+'%';cr.style.top=y*100+1.2+'%';cr.style.width=w*122+'%'}
+fitCrown(pick)
+$('.names').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
+ pick.setAttribute('aria-pressed','false');pick=b;b.setAttribute('aria-pressed','true');const n=b.textContent,im=new Image
+ im.src='img/p-'+b.dataset.p+'.webp'
+ im.decode().catch(()=>{}).then(()=>{if(pick!==b)return;who.src=im.src;who.alt=n;fitCrown(b);pose.classList.remove('drop');void pose.offsetWidth;pose.classList.add('drop')})
+ save.textContent='Save '+n+'’s card'})
+async function card(){
+ const n=pick.textContent,[x,y,w]=head(pick),c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d')
+ const L=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s})
+ const[p,k,l]=await Promise.all([L('img/p-'+pick.dataset.p+'.webp'),L('img/crown.webp'),L('img/crest.webp')]);await Promise.all([document.fonts.load('900 100px Grenze'),document.fonts.load('600 28px Familjen')])
+ const fit=(t,m,W)=>{let s=m;do{g.font='900 '+s+'px Grenze';s-=4}while(g.measureText(t).width>W)}
+ g.fillStyle='#eda52f';g.fillRect(0,0,1080,1350);g.fillStyle='#5c0f1d';g.textAlign='center';fit('MY KING',360,1010);g.fillText('MY KING',540,290)
+ const W=880,H=1100,X=100,Y=380,cw=W*w*1.22,ch=cw*560/900;g.drawImage(p,X,Y,W,H);g.drawImage(k,X+W*x-cw/2,Y+H*(y+.012)-ch*.78,cw,ch)
+ g.fillStyle='#0b0706';g.fillRect(0,1130,1080,220);g.fillStyle='#fff';g.textAlign='left';fit(n.toUpperCase(),140,800);g.fillText(n.toUpperCase(),50,1252);g.font='600 28px Familjen';g.fillText('Hyderabad Kingsmen, class of 2026',52,1306);g.drawImage(l,905,1143,145,193)
+ return c
+}
+window.__card=card
+save.addEventListener('click',async()=>{const id=pick.dataset.p;(await card()).toBlob(async b=>{const f=new File([b],'my-king-'+id+'.png',{type:'image/png'})
+ try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)},'image/png')})
+
+/* menu colour follows the chapter under it */
+const secs=$$('main>section,footer'),navc=()=>{let c='#fff';for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=46&&r.bottom>46){c=getComputedStyle(s).getPropertyValue('--navc').trim()||'#fff';break}}root.style.setProperty('--nav',c)}
+addEventListener('scroll',navc,{passive:true});navc()
+if(still)return
+root.classList.add('live')
+
+const W=[0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0],N=W.length,forge=$('.forge'),ms=$$('.m'),ticks=$$('.ticks i'),tk=$('.ticks'),done=$('.done'),name=$('.name'),lead=$('.lead'),jump=$('.jump'),cv=$('.stage canvas')
+let eng=null,f=-1,fs=-1,t0=0,slow=0,seen=0,last=0,cur=-2
+const prog=s=>{const r=s.parentNode.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
+const mw=$('.mw'),pl=$$('.plates g'),days=$$('.days i'),cal=$('.cal'),sky=$('.sky'),city=$('.city')
+function ui(){
+ const i=f>=0&&f<N?Math.floor(f):f>=N?N:-1,k=f-Math.floor(f)
+ if(i!==cur){ms.forEach((m,j)=>m.classList.toggle('on',j===i));done.classList.toggle('on',i===N);tk.classList.toggle('on',i>=0&&i<N);jump.classList.toggle('on',i>=0&&i<N);cur=i}
+ if(i>=0&&i<N)ms[i].classList.toggle('hit',!!W[i]&&fs-i>.42)
+ ticks.forEach((t,j)=>t.style.setProperty('--v',cl(f-j)))
+ const o=cl((f+1)/.5);name.style.opacity=1-cl((f+.8)/.35);name.children[0].style.transform=`translateY(${-o*o*60}vh)`;name.children[1].style.transform=`translateY(${o*o*60}vh)`;name.style.visibility=f>-.3?'hidden':'';lead.style.opacity=1-cl((f+1)/.15)
+}
+pl.forEach(g=>g.style.transformOrigin='1321px 1900px')
+function page(){
+ const p=prog(mw),o=Math.pow(cl((p-.06)/.62),1.6);pl.forEach(g=>{const[x,y,r]=g.dataset.d.split(',').map(Number);g.style.transform=`translate(${x*o*1250}px,${y*o*1250}px) rotate(${r*o}deg)`})
+ const c=cal.getBoundingClientRect(),n=cl((innerHeight*.92-c.top)/(innerHeight*.62))*days.length;days.forEach((d,i)=>d.classList.toggle('up',i<n))
+}
+/* 700 drones */
+const D=[[0.518,0.03,0],[0.325,0.695,1],[0.042,0.298,0],[0.475,0.4,1],[0.658,0.512,0],[0.252,0.038,0],[0.492,0.282,0],[0.435,0.422,1],[0.392,0.16,0],[0.248,0.285,0],[0.262,0.25,0],[0.502,0.43,1],[0.308,0.192,0],[0.055,0.368,0],[0.142,0.065,0],[0.282,0.05,0],[0.632,0.242,0],[0.672,0.382,0],[0.38,0.228,0],[0.645,0.668,0],[0.422,0.705,1],[0.7,0.275,0],[0.302,0.808,0],[0.482,0.86,1],[0.318,0.682,1],[0.122,0.678,0],[0.702,0.222,0],[0.435,0.198,0],[0.382,0.18,0],[0.428,0.568,1],[0.378,0.398,1],[0.67,0.618,0],[0.078,0.54,0],[0.085,0.452,0],[0.385,0.915,0],[0.33,0.26,0],[0.225,0.025,0],[0.28,0.28,0],[0.178,0.54,0],[0.335,0.292,0],[0.368,0.168,0],[0.32,0.458,1],[0.1,0.635,0],[0.05,0.215,0],[0.398,0.385,1],[0.482,0.885,1],[0.668,0.162,0],[0.125,0.655,0],[0.288,0.815,0],[0.562,0.22,0],[0.32,0.608,1],[0.45,0.26,0],[0.4,0.2,0],[0.545,0.75,0],[0.312,0.028,0],[0.342,0.19,0],[0.06,0.39,0],[0.275,0.538,1],[0.188,0.74,0],[0.31,0.872,1],[0.507,0.498,1],[0.18,0.525,0],[0.245,0.26,0],[0.11,0.652,0],[0.37,0.26,0],[0.078,0.6,0],[0.232,0.425,1],[0.388,0.252,0],[0.14,0.03,0],[0.41,0.152,0],[0.382,0.835,1],[0.378,0.448,1],[0.388,0.868,1],[0.415,0.212,0],[0.35,0.058,0],[0.32,0.575,1],[0.375,0.468,1],[0.458,0.885,1],[0.708,0.052,0],[0.05,0.11,0],[0.45,0.818,0],[0.265,0.768,0],[0.245,0.225,0],[0.562,0.082,0],[0.285,0.8,0],[0.282,0.072,0],[0.355,0.215,0],[0.145,0.672,0],[0.43,0.645,1],[0.368,0.438,1],[0.418,0.365,1],[0.21,0.095,0],[0.48,0.065,0],[0.485,0.507,1],[0.345,0.468,1],[0.512,0.842,1],[0.67,0.54,0],[0.15,0.862,1],[0.25,0.507,1],[0.098,0.535,0],[0.308,0.408,1],[0.112,0.278,0],[0.578,0.228,0],[0.418,0.292,0],[0.275,0.898,1],[0.705,0.208,0],[0.345,0.395,1],[0.155,0.688,0],[0.475,0.215,0],[0.348,0.415,1],[0.208,0.218,0],[0.705,0.302,0],[0.638,0.28,0],[0.088,0.418,0],[0.51,0.208,0],[0.3,0.078,0],[0.412,0.442,1],[0.682,0.35,0],[0.595,0.048,0],[0.26,0.485,1],[0.518,0.89,1],[0.515,0.78,0],[0.37,0.238,0],[0.175,0.832,1],[0.395,0.428,1],[0.442,0.58,1],[0.602,0.902,1],[0.088,0.378,0],[0.475,0.23,0],[0.4,0.88,1],[0.105,0.12,0],[0.358,0.142,0],[0.395,0.222,0],[0.085,0.56,0],[0.302,0.618,1],[0.665,0.282,0],[0.505,0.045,0],[0.438,0.865,1],[0.588,0.242,0],[0.448,0.41,1],[0.328,0.205,0],[0.7,0.188,0],[0.222,0.152,0],[0.41,0.465,1],[0.698,0.32,0],[0.228,0.168,0],[0.218,0.775,0],[0.495,0.312,0],[0.698,0.022,0],[0.49,0.49,1],[0.368,0.5,1],[0.705,0.09,0],[0.507,0.225,0],[0.102,0.082,0],[0.54,0.028,0],[0.285,0.412,1],[0.662,0.47,0],[0.65,0.425,0],[0.678,0.518,0],[0.522,0.375,1],[0.108,0.035,0],[0.47,0.452,1],[0.05,0.195,0],[0.422,0.72,1],[0.468,0.562,1],[0.592,0.118,0],[0.64,0.642,0],[0.535,0.235,0],[0.305,0.66,1],[0.48,0.27,0],[0.1,0.507,0],[0.165,0.218,0],[0.242,0.548,1],[0.668,0.6,0],[0.202,0.832,1],[0.182,0.715,0],[0.498,0.238,0],[0.495,0.558,1],[0.265,0.198,0],[0.665,0.645,0],[0.49,0.765,0],[0.652,0.562,0],[0.378,0.36,1],[0.198,0.05,0],[0.088,0.472,0],[0.538,0.84,1],[0.252,0.752,0],[0.305,0.555,1],[0.698,0.358,0],[0.325,0.438,1],[0.678,0.465,0],[0.545,0.052,0],[0.345,0.488,1],[0.675,0.482,0],[0.24,0.88,1],[0.205,0.848,1],[0.642,0.492,0],[0.668,0.578,0],[0.668,0.11,0],[0.668,0.062,0],[0.612,0.912,1],[0.44,0.848,1],[0.135,0.642,0],[0.05,0.142,0],[0.552,0.728,0],[0.065,0.18,0],[0.57,0.548,0],[0.235,0.248,0],[0.678,0.438,0],[0.052,0.158,0],[0.355,0.455,1],[0.042,0.322,0],[0.465,0.8,0],[0.665,0.42,0],[0.315,0.055,0],[0.535,0.74,0],[0.275,0.872,1],[0.145,0.902,1],[0.09,0.258,0],[0.54,0.095,0],[0.462,0.035,0],[0.49,0.442,1],[0.395,0.365,1],[0.66,0.138,0],[0.105,0.148,0],[0.398,0.265,0],[0.402,0.842,1],[0.052,0.08,0],[0.398,0.282,0],[0.07,0.575,0],[0.325,0.65,1],[0.605,0.248,0],[0.432,0.46,1],[0.46,0.832,0],[0.242,0.185,0],[0.078,0.33,0],[0.415,0.168,0],[0.075,0.462,0],[0.252,0.435,1],[0.608,0.695,0],[0.285,0.785,0],[0.158,0.055,0],[0.13,0.23,0],[0.312,0.302,0],[0.39,0.492,1],[0.608,0.878,1],[0.392,0.028,0],[0.578,0.908,1],[0.435,0.555,1],[0.23,0.785,0],[0.705,0.072,0],[0.408,0.402,1],[0.252,0.062,0],[0.375,0.42,1],[0.498,0.2,0],[0.25,0.08,0],[0.305,0.645,1],[0.32,0.278,0],[0.468,0.085,0],[0.352,0.36,1],[0.675,0.048,0],[0.08,0.29,0],[0.6,0.088,0],[0.662,0.395,0],[0.432,0.9,1],[0.518,0.25,0],[0.578,0.522,0],[0.095,0.198,0],[0.455,0.572,1],[0.382,0.12,0],[0.458,0.59,1],[0.388,0.3,0],[0.568,0.895,1],[0.642,0.265,0],[0.195,0.238,0],[0.72,0.24,0],[0.465,0.412,1],[0.572,0.25,0],[0.102,0.598,0],[0.1,0.212,0],[0.375,0.198,0],[0.595,0.87,1],[0.428,0.26,0],[0.415,0.195,0],[0.502,0.388,1],[0.54,0.86,1],[0.578,0.835,1],[0.265,0.815,0],[0.712,0.158,0],[0.482,0.385,1],[0.478,0.54,1],[0.47,0.818,0],[0.592,0.712,0],[0.055,0.282,0],[0.608,0.02,0],[0.068,0.305,0],[0.345,0.172,0],[0.32,0.888,1],[0.1,0.022,0],[0.555,0.585,0],[0.668,0.09,0],[0.065,0.265,0],[0.228,0.745,0],[0.132,0.262,0],[0.575,0.688,0],[0.372,0.38,1],[0.328,0.188,0],[0.17,0.485,0],[0.425,0.615,1],[0.59,0.258,0],[0.158,0.71,0],[0.292,0.635,1],[0.308,0.595,1],[0.138,0.855,1],[0.545,0.562,0],[0.288,0.605,1],[0.488,0.835,1],[0.19,0.57,0],[0.502,0.752,0],[0.355,0.922,0],[0.52,0.09,0],[0.305,0.468,1],[0.148,0.88,1],[0.512,0.168,0],[0.57,0.735,0],[0.335,0.745,1],[0.4,0.245,0],[0.248,0.898,1],[0.375,0.155,0],[0.245,0.845,1],[0.595,0.678,0],[0.25,0.78,0],[0.602,0.06,0],[0.202,0.892,1],[0.652,0.29,0],[0.082,0.395,0],[0.405,0.038,0],[0.262,0.212,0],[0.36,0.248,0],[0.058,0.32,0],[0.272,0.402,1],[0.505,0.478,1],[0.65,0.54,0],[0.525,0.155,0],[0.092,0.52,0],[0.358,0.188,0],[0.195,0.752,0],[0.345,0.895,1],[0.278,0.262,0],[0.388,0.93,0],[0.485,0.785,0],[0.305,0.532,1],[0.37,0.022,0],[0.672,0.258,0],[0.648,0.448,0],[0.665,0.348,0],[0.425,0.072,0],[0.038,0.228,0],[0.258,0.56,1],[0.218,0.2,0],[0.67,0.022,0],[0.06,0.12,0],[0.1,0.662,0],[0.225,0.215,0],[0.152,0.248,0],[0.718,0.13,0],[0.318,0.635,1],[0.458,0.208,0],[0.092,0.128,0],[0.522,0.41,1],[0.272,0.852,1],[0.335,0.728,1],[0.395,0.145,0],[0.568,0.71,0],[0.492,0.41,1],[0.248,0.868,1],[0.342,0.38,1],[0.46,0.24,0],[0.46,0.622,1],[0.68,0.202,0],[0.065,0.148,0],[0.505,0.798,0],[0.432,0.445,1],[0.3,0.29,0],[0.36,0.392,1],[0.278,0.445,1],[0.63,0.082,0],[0.352,0.302,0],[0.395,0.065,0],[0.71,0.115,0],[0.615,0.665,0],[0.21,0.162,0],[0.635,0.128,0],[0.548,0.08,0],[0.7,0.038,0],[0.45,0.02,0],[0.065,0.212,0],[0.288,0.568,1],[0.11,0.612,0],[0.185,0.905,1],[0.445,0.672,1],[0.175,0.68,0],[0.518,0.752,0],[0.44,0.032,0],[0.245,0.39,1],[0.492,0.298,0],[0.555,0.238,0],[0.53,0.172,0],[0.292,0.302,0],[0.438,0.182,0],[0.07,0.378,0],[0.368,0.482,1],[0.55,0.898,1],[0.295,0.4,1],[0.482,0.425,1],[0.425,0.685,1],[0.135,0.685,0],[0.085,0.575,0],[0.282,0.312,0],[0.212,0.052,0],[0.392,0.448,1],[0.258,0.32,0],[0.5,0.265,0],[0.522,0.868,1],[0.198,0.082,0],[0.472,0.282,0],[0.205,0.595,0],[0.392,0.462,1],[0.33,0.388,1],[0.635,0.108,0],[0.658,0.1,0],[0.335,0.36,1],[0.282,0.52,1],[0.69,0.335,0],[0.285,0.432,1],[0.672,0.3,0],[0.715,0.038,0],[0.4,0.482,1],[0.65,0.252,0],[0.45,0.452,1],[0.09,0.608,0],[0.225,0.398,1],[0.32,0.248,0],[0.232,0.095,0],[0.582,0.48,0],[0.188,0.02,0],[0.525,0.392,1],[0.468,0.855,1],[0.158,0.85,1],[0.055,0.095,0],[0.648,0.522,0],[0.668,0.182,0],[0.34,0.222,0],[0.06,0.042,0],[0.392,0.08,0],[0.288,0.248,0],[0.34,0.87,1],[0.428,0.59,1],[0.625,0.265,0],[0.212,0.742,0],[0.26,0.305,0],[0.322,0.718,1],[0.572,0.86,1],[0.4,0.172,0],[0.365,0.292,0],[0.675,0.322,0],[0.338,0.425,1],[0.452,0.542,1],[0.3,0.435,1],[0.7,0.145,0],[0.158,0.662,0],[0.145,0.098,0],[0.378,0.852,1],[0.272,0.552,1],[0.115,0.24,0],[0.305,0.252,0],[0.465,0.432,1],[0.622,0.068,0],[0.662,0.205,0],[0.682,0.395,0],[0.252,0.532,1],[0.49,0.528,1],[0.028,0.24,0],[0.19,0.692,0],[0.342,0.445,1],[0.495,0.165,0],[0.138,0.248,0],[0.245,0.16,0],[0.662,0.372,0],[0.358,0.425,1],[0.468,0.602,1],[0.645,0.622,0],[0.458,0.188,0],[0.505,0.52,1],[0.1,0.56,0],[0.165,0.875,1],[0.645,0.47,0],[0.098,0.285,0],[0.145,0.12,0],[0.442,0.21,0],[0.245,0.492,1],[0.49,0.82,0],[0.28,0.218,0],[0.472,0.518,1],[0.355,0.02,0],[0.168,0.022,0],[0.07,0.618,0],[0.232,0.765,0],[0.225,0.725,0],[0.35,0.272,0],[0.622,0.682,0],[0.198,0.148,0],[0.29,0.55,1],[0.475,0.188,0],[0.53,0.058,0],[0.255,0.272,0],[0.322,0.59,1],[0.372,0.938,0],[0.07,0.445,0],[0.39,0.045,0],[0.432,0.475,1],[0.255,0.42,1],[0.382,0.48,1],[0.42,0.74,1],[0.608,0.822,1],[0.335,0.242,0],[0.21,0.235,0],[0.08,0.08,0],[0.57,0.875,1],[0.528,0.208,0],[0.19,0.208,0],[0.08,0.512,0],[0.088,0.35,0],[0.065,0.105,0],[0.42,0.418,1],[0.445,0.275,0],[0.455,0.298,0],[0.452,0.652,1],[0.675,0.338,0],[0.468,0.785,0],[0.34,0.155,0],[0.66,0.048,0],[0.538,0.762,0],[0.282,0.022,0],[0.435,0.29,0],[0.402,0.302,0],[0.208,0.615,0],[0.378,0.952,0],[0.088,0.645,0],[0.545,0.205,0],[0.1,0.442,0],[0.07,0.408,0],[0.482,0.082,0],[0.325,0.075,0],[0.145,0.225,0],[0.438,0.06,0],[0.442,0.635,1],[0.08,0.272,0],[0.558,0.035,0],[0.318,0.852,1],[0.49,0.222,0],[0.242,0.742,0],[0.152,0.075,0],[0.228,0.378,1],[0.238,0.53,1],[0.325,0.412,1],[0.105,0.182,0],[0.42,0.245,0],[0.335,0.278,0],[0.1,0.46,0],[0.098,0.048,0],[0.068,0.358,0],[0.445,0.605,1],[0.105,0.492,0],[0.145,0.698,0],[0.375,0.28,0],[0.542,0.222,0],[0.602,0.858,1],[0.108,0.06,0],[0.322,0.665,1],[0.192,0.725,0],[0.458,0.068,0],[0.275,0.18,0],[0.505,0.77,0],[0.208,0.718,0],[0.065,0.422,0],[0.538,0.718,0],[0.228,0.19,0],[0.505,0.075,0],[0.078,0.485,0],[0.438,0.885,1],[0.685,0.27,0],[0.268,0.515,1],[0.61,0.265,0],[0.27,0.388,1],[0.62,0.648,0],[0.542,0.61,0],[0.172,0.888,1],[0.428,0.665,1],[0.665,0.495,0],[0.56,0.068,0],[0.248,0.798,0],[0.102,0.105,0],[0.202,0.578,0],[0.292,0.195,0],[0.378,0.138,0],[0.61,0.1,0],[0.275,0.578,1],[0.33,0.845,1],[0.135,0.872,1],[0.672,0.13,0],[0.202,0.872,1],[0.58,0.498,0],[0.05,0.03,0],[0.63,0.662,0],[0.092,0.095,0],[0.372,0.05,0],[0.585,0.092,0],[0.265,0.785,0],[0.52,0.192,0],[0.068,0.088,0],[0.432,0.408,1],[0.208,0.072,0],[0.462,0.052,0],[0.682,0.585,0],[0.178,0.245,0],[0.265,0.17,0],[0.05,0.062,0],[0.552,0.702,0],[0.168,0.86,1],[0.41,0.255,0],[0.31,0.445,1],[0.308,0.27,0],[0.625,0.05,0],[0.692,0.378,0],[0.375,0.108,0],[0.19,0.548,0],[0.718,0.29,0],[0.348,0.042,0],[0.35,0.08,0],[0.178,0.032,0],[0.472,0.258,0],[0.602,0.23,0],[0.305,0.57,1],[0.678,0.558,0],[0.168,0.5,0],[0.102,0.25,0],[0.53,0.36,1],[0.442,0.31,0],[0.38,0.9,1],[0.065,0.068,0],[0.682,0.412,0],[0.195,0.108,0],[0.505,0.29,0],[0.398,0.898,1],[0.298,0.585,1],[0.61,0.038,0],[0.28,0.84,1],[0.238,0.04,0],[0.47,0.305,0],[0.408,0.352,1],[0.27,0.292,0],[0.122,0.025,0],[0.102,0.418,0],[0.428,0.84,1],[0.105,0.478,0],[0.215,0.178,0],[0.062,0.335,0],[0.095,0.165,0],[0.305,0.21,0],[0.718,0.08,0],[0.112,0.628,0],[0.245,0.472,1],[0.168,0.515,0],[0.26,0.545,1],[0.08,0.628,0],[0.522,0.832,1],[0.465,0.53,1],[0.445,0.435,1],[0.292,0.46,1],[0.55,0.148,0],[0.345,0.255,0],[0.272,0.232,0],[0.56,0.098,0],[0.112,0.26,0],[0.38,0.212,0],[0.71,0.252,0],[0.23,0.468,1],[0.475,0.58,1],[0.095,0.07,0],[0.435,0.698,1],[0.05,0.342,0],[0.035,0.262,0],[0.53,0.9,1],[0.442,0.62,1],[0.388,0.35,1],[0.182,0.225,0],[0.53,0.78,0],[0.715,0.178,0],[0.165,0.235,0]],dc=$('.sw canvas'),dx=dc.getContext('2d');let dw,dh,dp
+const rnd=i=>{const s=Math.sin(i*91.7)*43758.5;return s-Math.floor(s)}
+const dsize=()=>{dp=Math.min(devicePixelRatio||1,2);dw=dc.clientWidth;dh=dc.clientHeight;dc.width=dw*dp;dc.height=dh*dp}
+function drones(t){
+ const r=sky.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return
+ const sm=dw<760,p=cl((innerHeight*.35-r.top)/(r.height-innerHeight*.65)),H=dh*(sm?.5:.62),ox=dw/2-H*.375,oy=dh*(sm?.12:.08)
+ dx.setTransform(dp,0,0,dp,0,0);dx.clearRect(0,0,dw,dh);city.style.transform=`translateX(-50%) scale(${1.12-p*.12})`
+ if(p<.015)return
+ for(let i=0;i<D.length;i++){const[a,b,k]=D[i],d=rnd(i+3)*.35,e=cl((p-d*.8)/.42),q=e*e*(3-2*e),sx=dw*(i%35+.5)/35,sy=dh*(1.02+.02*(Math.floor(i/35)%10)),ar=Math.sin(q*Math.PI)*dw*.12*(rnd(i)-.5)
+  const x=sx+(ox+a*H-sx)*q+ar+Math.sin(t*1.3+i)*1.2,y=sy+(oy+b*H-sy)*q+Math.cos(t*1.1+i*2)*1.2,z=(sm?1.25:1.9)*(1+.25*Math.sin(t*3+i))
+  dx.fillStyle=k?'#eef4ff':'#ffb640';dx.globalAlpha=.16;dx.beginPath();dx.arc(x,y,z*3,0,7);dx.fill();dx.globalAlpha=1;dx.beginPath();dx.arc(x,y,z,0,7);dx.fill()}
+}
+function loop(now){
+ requestAnimationFrame(loop);const t=now/1000,dt=now-last;last=now
+ const r=forge.getBoundingClientRect(),y=-r.top/innerHeight,span=r.height/innerHeight-1,a=1.25,per=(span-a-1.1)/N
+ f=y<a?-1+cl(y/a):Math.min(N+1,(y-a)/per)
+ fs+=(f-fs)*(1-Math.pow(.0004,Math.min(dt,50)/1000));if(Math.abs(f-fs)>3)fs=f
+ if(r.bottom>0)ui();page();drones(t)
+ if(eng&&r.bottom>0){if(!t0)t0=t;eng.draw(fs,cl((t-t0)/2.1),t);if(dt<200){seen++;if(dt>26)slow++;if(seen===90){if(slow>45)eng.slower();seen=slow=0}}}
+}
+dsize();addEventListener('resize',dsize);requestAnimationFrame(loop)
+const go=()=>import('./img/forge.js').then(m=>{eng=m.start(cv,W);root.classList.add('gl')}).catch(()=>{cv.style.display='none'})
+document.readyState==='complete'?go():addEventListener('load',go)
+})()
+</script>
+</body>
+</html>
