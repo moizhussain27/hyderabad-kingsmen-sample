@@ -145,6 +145,64 @@ header nav a{padding:10px 0}header nav a:hover{text-decoration:underline;text-un
 .snd a{display:block;text-decoration:none;font-weight:600}.snd a img{width:100%;height:auto;transition:transform .5s}.snd a div{overflow:hidden}.snd a:hover img{transform:scale(1.03)}.snd a p{padding:14px var(--pad) 0 0}
 .snd a:nth-child(2){padding-right:var(--pad)}
 
+/* about */
+.kick{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:var(--g);margin-bottom:16px}
+.ab{background:var(--m);padding:16vh var(--pad) 16vh;--navc:var(--w)}
+.say{font-size:clamp(60px,11.4vw,210px);line-height:.86;max-width:14ch}
+.say span{display:inline-block;transition:opacity .35s,color .35s}.say .g{color:var(--g)}
+.live .say span{opacity:.18}.live .say span.on{opacity:1}
+.abg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:6vw;margin-top:14vh;align-items:end}
+.lead2{font:900 clamp(34px,3.6vw,62px)/.95 Grenze,Georgia,serif;text-transform:uppercase;margin-bottom:22px}
+.vis p:last-child{max-width:30em;opacity:.85}
+.own{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin:0}
+.own .ph{overflow:hidden;border-bottom:6px solid var(--g)}.own img{width:100%;height:auto;transform:scale(1.04);transition:transform .8s}.own:hover img{transform:scale(1.09)}
+.own h3{font-size:clamp(44px,4.6vw,84px);margin-bottom:18px}
+.own li{border-top:1px solid #ffffff38;padding:10px 0;font-weight:600}
+
+/* merch */
+.mer{position:relative;background:radial-gradient(55% 60% at 70% 50%,#46290f 0,#150c07 60%,var(--k) 100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:100vh;padding:14vh var(--pad) 0;overflow:hidden;--navc:var(--w)}
+.mtx h2{font-size:clamp(90px,15vw,280px);line-height:.8;background:linear-gradient(180deg,#ffe3a1,#eda52f 50%,#9c5f18);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
+.mtx h2 span{display:block;font-size:.3em;line-height:1;margin-top:.25em;color:var(--w);-webkit-text-fill-color:var(--w)}
+.mtx>p{margin:24px 0 30px;max-width:26em;opacity:.85}
+.btn{display:inline-block;background:var(--g);color:var(--k);font-weight:700;text-decoration:none;padding:16px 24px}.btn:hover{background:var(--w)}
+.stage3d{position:relative;height:min(78vh,640px);perspective:1400px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage3d:active{cursor:grabbing}
+.tee{position:absolute;left:50%;top:46%;width:min(40vw,520px);aspect-ratio:650/620;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateY(-24deg) rotateX(6deg)}
+.tee i{position:absolute;inset:0;clip-path:polygon(34.6% 0,50% 26.6%,65.4% 0,79% 2%,100% 21%,93% 37%,88.5% 31%,88.5% 100%,11.5% 100%,11.5% 31%,7% 37%,0 21%,21% 2%);background:#3a2410}
+.tee .f{background:#0b0706 url(img/kit.webp) center/77% 100% no-repeat}
+.tee .f::after,.tee .b::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#ffffff2a 45%,transparent 60%);background-size:250% 100%;background-position:var(--sh,50%) 0}
+.tee .b{transform:rotateY(180deg) translateZ(8px);background:linear-gradient(90deg,#0b0706 0 11.5%,transparent 11.5% 88.5%,#0b0706 88.5%),radial-gradient(70% 50% at 50% 35%,#5a3a14,#0b0706 70%);display:grid;place-items:center;align-content:center;gap:2%}
+.tee .b b{font:900 clamp(26px,3.4vw,46px)/1 Grenze,Georgia,serif;color:var(--g);letter-spacing:.04em;text-transform:uppercase}
+.tee .b img{width:22%;height:auto}
+.shadow3d{position:absolute;left:50%;bottom:4%;width:min(32vw,420px);height:34px;transform:translateX(-50%);background:radial-gradient(closest-side,#000c,transparent);filter:blur(4px)}
+.hint{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:14px;font-weight:600;opacity:.6}
+.soon{grid-column:1/-1;margin:6vh calc(var(--pad)*-1) 0;background:var(--g);color:var(--k);white-space:nowrap;overflow:hidden;transform:rotate(-2deg) scale(1.04);transform-origin:50% 50%}
+.soon div{display:inline-flex;font:900 clamp(28px,3.6vw,56px)/1.3 Grenze,Georgia,serif;text-transform:uppercase}
+.live .soon div{animation:tape 30s linear infinite reverse}
+
+/* contact */
+.ct{background:var(--g);color:#150b04;--navc:#150b04;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;padding:16vh var(--pad);align-items:start}
+.ct .kick{color:#150b04}
+.ctl h2{font-size:clamp(70px,10.4vw,190px);line-height:.84}
+.ctl>p{margin-top:24px;max-width:22em;font-weight:600}
+.cf{display:grid;gap:18px}
+.cf fieldset{border:0;padding:0;margin:0}.cf legend{font-weight:700;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;border:2px solid #150b04;padding:10px 16px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
+.chips input:checked+span{background:#150b04;color:var(--g)}.chips input:focus-visible+span{outline:3px solid #150b04;outline-offset:3px}
+.fld{display:grid;gap:6px;font-weight:700}
+.fld input,.fld textarea{font:inherit;font-weight:500;color:#150b04;background:transparent;border:0;border-bottom:2px solid #150b04;padding:10px 0;border-radius:0;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-bottom-width:4px}
+.cf button{justify-self:start;background:#150b04;color:var(--g);font-weight:700;padding:18px 28px;min-height:56px;transition:background .2s}.cf button:hover{background:var(--m)}
+.cfmsg{font-weight:700;min-height:1.4em}
+.ct :focus-visible{outline-color:#150b04}
+
+@media (max-width:760px){
+ .say{font-size:16vw}.abg{grid-template-columns:1fr;margin-top:10vh}.own{grid-template-columns:1fr 1fr;gap:16px}.own h3{font-size:11vw}.own li{font-size:14px;padding:7px 0}
+ .mer{grid-template-columns:1fr;padding-top:12vh}.mtx h2{font-size:28vw}.stage3d{height:420px;margin-top:4vh}.tee{width:78vw}.shadow3d{width:62vw}
+ .ct{grid-template-columns:1fr;gap:6vh;padding:12vh var(--pad)}.ctl h2{font-size:17vw}
+}
+
 footer{position:relative;background:radial-gradient(80% 50% at 50% 0,#3a2410 0,var(--k) 70%);padding:16vh 0 30px;overflow:hidden;--navc:var(--w)}
 footer>*{padding-left:var(--pad);padding-right:var(--pad)}
 footer .cr{width:clamp(110px,13vw,220px);height:auto;margin:0 0 18px;transform:rotate(-7deg)}
@@ -198,7 +256,7 @@ footer h2{font-size:clamp(66px,17.4vw,320px);color:var(--g)}
 <body>
 <a class="skip" href="#marsh">Skip to content</a>
 <header><a href="#top" aria-label="Hyderabad Kingsmen, top of page"><img src="img/crest-s.webp" width="192" height="256" alt="Hyderabad Kingsmen crest"></a>
-<nav aria-label="Main"><a href="#marsh">Marsh</a><a href="#king">Squad</a><a href="#home">Home</a></nav></header>
+<nav aria-label="Main"><a href="#marsh">Marsh</a><a href="#king">Squad</a><a class="x" href="#about">About</a><a class="x" href="#merch">Merch</a><a href="#contact">Contact</a></nav></header>
 <main id="top">
 <section class="forge" aria-label="The first season">
  <div class="stage">
@@ -280,6 +338,56 @@ footer h2{font-size:clamp(66px,17.4vw,320px);color:var(--g)}
 <section class="snd" id="sound"><h2>Sindh ji dharti, Hyderabad</h2><div class="row">
  <a href="https://www.youtube.com/watch?v=xfrAF4RkOQQ" target="_blank" rel="noopener"><div><img src="img/v1.webp" width="1280" height="720" alt="Regional anthem cover, featuring Natasha Baig, Shuja Haider, Sahir Ali Bagga and Javed Arif" loading="lazy"></div><p>Watch the regional anthem</p></a>
  <a href="https://www.youtube.com/watch?v=yiYLaFWvnWA" target="_blank" rel="noopener"><div><img src="img/v2.webp" width="1280" height="720" alt="Official anthem cover" loading="lazy"></div><p>Watch the official anthem</p></a></div></section>
+
+<section class="ab" id="about">
+ <p class="kick">About the club</p>
+ <h2 class="say" aria-label="We don't just compete. We command."><span>We</span> <span>don&rsquo;t</span> <span>just</span> <span>compete.</span> <span class="g">We</span> <span class="g">command.</span></h2>
+ <div class="abg">
+  <div class="vis">
+   <p class="kick">The vision</p>
+   <p class="lead2">&ldquo;To forge the most dominant cricket ecosystem on Earth.&rdquo;</p>
+   <p>American structure and scale, fused with Pakistani passion. Hyderabad Kingsmen joined the PSL in 2026 and reached the final in their first season.</p>
+  </div>
+  <figure class="own">
+   <div class="ph"><img src="img/fawad.webp" width="590" height="663" alt="Fawad Sarwar, owner of Hyderabad Kingsmen" loading="lazy"></div>
+   <figcaption><p class="kick">The man behind it all</p><h3>Fawad Sarwar</h3>
+    <ul><li>His journey began in Hyderabad</li><li>Computer science graduate in the USA</li><li>Built a healthcare business in Texas</li><li>Owns two US-based cricket franchises</li></ul></figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="mer" id="merch">
+ <div class="mtx">
+  <p class="kick">The Kingsmen store</p>
+  <h2>Merch<span>Coming soon.</span></h2>
+  <p>Wear the crown off the field. The official Kingsmen store is on its way.</p>
+  <a class="btn" href="https://www.instagram.com/hhkingsmen/" target="_blank" rel="noopener">Follow @hhkingsmen for the drop &nearr;</a>
+ </div>
+ <div class="stage3d" aria-label="3D Hyderabad Kingsmen shirt. Drag to spin." role="img">
+  <div class="tee"></div>
+  <div class="shadow3d"></div>
+  <p class="hint">Drag to spin</p>
+ </div>
+ <div class="soon" aria-hidden="true"><div><span>Coming soon ♠ Coming soon ♠ Coming soon ♠ Coming soon ♠ Coming soon ♠ Coming soon ♠ </span><span>Coming soon ♠ Coming soon ♠ Coming soon ♠ Coming soon ♠ Coming soon ♠ Coming soon ♠ </span></div></div>
+</section>
+
+<section class="ct" id="contact">
+ <div class="ctl">
+  <p class="kick">Contact</p>
+  <h2>Talk to the Kingdom.</h2>
+  <p>Fans, sponsors, media. One place to reach the club.</p>
+ </div>
+ <form class="cf" novalidate>
+  <fieldset><legend>I&rsquo;m writing about</legend>
+   <div class="chips"><label><input type="radio" name="t" value="Fans" checked><span>Fans</span></label><label><input type="radio" name="t" value="Sponsorship"><span>Sponsorship</span></label><label><input type="radio" name="t" value="Media"><span>Media</span></label><label><input type="radio" name="t" value="Tickets"><span>Tickets</span></label></div>
+  </fieldset>
+  <label class="fld"><span>Name</span><input name="n" autocomplete="name" required></label>
+  <label class="fld"><span>Email</span><input name="e" type="email" autocomplete="email" required></label>
+  <label class="fld"><span>Message</span><textarea name="m" rows="4" required></textarea></label>
+  <button type="submit">Send to the Kingsmen &rarr;</button>
+  <p class="cfmsg" role="status"></p>
+ </form>
+</section>
 </main>
 <footer>
  <div class="ftop"><img class="cr" src="img/crown.webp" width="900" height="560" alt="" loading="lazy"><p class="fk">Season two. PSL 12.</p><h2>18 March.<br>Wear it.</h2></div>
@@ -380,6 +488,30 @@ const pad=n=>String(n).padStart(2,'0')
 function cdTick(){let t=Math.max(0,T-Date.now())/1000;if(!t){document.querySelector('.cd').outerHTML='<p class="fk" style="margin-top:8vh">Season two is on.</p>';return}
 el.d.textContent=Math.floor(t/86400);el.h.textContent=pad(Math.floor(t%86400/3600));el.m.textContent=pad(Math.floor(t%3600/60));el.s.textContent=pad(Math.floor(t%60));setTimeout(cdTick,1000-Date.now()%1000)}
 cdTick()})()
+;(()=>{
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches
+/* 3D shirt */
+const st=document.querySelector('.stage3d'),tee=document.querySelector('.tee')
+if(tee){
+ let h='';for(let k=-7;k<=7;k++)h+=`<i style="transform:translateZ(${k}px);filter:brightness(${.55+.03*(k+7)})"></i>`
+ tee.innerHTML=h+'<i class="f" style="transform:translateZ(8px)"></i><i class="b"><img src="img/crest-s.webp" alt=""><b>Kingsmen</b><b style="font-size:.6em;opacity:.8">Hyderabad</b></i>'
+ let ry=-24,v=still?0:.35,drag=false,lx=0,last=performance.now(),seen=false
+ const draw=()=>{tee.style.transform=`translate(-50%,-50%) rotateY(${ry}deg) rotateX(6deg)`;tee.style.setProperty('--sh',(50+Math.sin(ry*Math.PI/180)*60)+'%');tee.querySelectorAll('.f,.b').forEach(e=>e.style.setProperty('--sh',(50+Math.sin(ry*Math.PI/180)*60)+'%'))}
+ const loop=t=>{const dt=Math.min(250,t-last);last=t;if(!drag&&seen){ry+=v*dt/16;if(!still)v+=(.35-v)*.02}draw();requestAnimationFrame(loop)}
+ new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(st)
+ st.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;st.setPointerCapture(e.pointerId)})
+ st.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-lx;lx=e.clientX;ry+=d*.5;v=d*.5})
+ const up=()=>{drag=false;v=Math.max(-12,Math.min(12,v))};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up)
+ requestAnimationFrame(loop)
+}
+/* about: words light up on scroll */
+const say=document.querySelector('.say'),w=say?[...say.querySelectorAll('span')]:[]
+if(say&&!still){const f=()=>{const r=say.getBoundingClientRect(),p=(innerHeight*.85-r.top)/(innerHeight*.55);w.forEach((s,i)=>s.classList.toggle('on',p*w.length>i))};addEventListener('scroll',f,{passive:true});f()}
+/* contact: sample form */
+const cf=document.querySelector('.cf')
+if(cf)cf.addEventListener('submit',e=>{e.preventDefault();const m=cf.querySelector('.cfmsg');if(!cf.checkValidity()){m.textContent='Please fill in your name, a valid email and a message.';return}
+ m.textContent='This is a sample, so nothing was sent. On the real site, your '+cf.t.value.toLowerCase()+' message would go straight to the Kingsmen team.'})
+})()
 </script>
 </body>
 </html>
