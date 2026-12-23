@@ -7,9 +7,9 @@
 <meta name="description" content="Hyderabad Kingsmen: a first PSL season that began with four defeats and ended in the final. Sample homepage by Moiz Hussain, not the official site.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0706">
-<meta property="og:title" content="Hyderabad Kingsmen | The crown is made">
-<meta property="og:description" content="Four defeats, seven wins, one final. A sample homepage by Moiz Hussain.">
-<meta property="og:image" content="https://moizhussain27.github.io/hyderabad-kingsmen-sample/img/share.jpg"><meta property="og:url" content="https://moizhussain27.github.io/hyderabad-kingsmen-sample/"><meta property="og:type" content="website">
+<meta property="og:title" content="Hyderabad Kingsmen | Every Kingdom needs a Marshal">
+<meta property="og:description" content="Mitchell Marsh, PSL v IPL, and the first season from four defeats to the final. A sample homepage by Moiz Hussain.">
+<meta property="og:image" content="https://moizhussain27.github.io/hyderabad-kingsmen-sample/img/share.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://moizhussain27.github.io/hyderabad-kingsmen-sample/"><meta property="og:type" content="website">
 <link rel="icon" href="img/crest-s.webp">
 <link rel="preload" href="img/grenze.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -73,17 +73,46 @@ header nav a{padding:10px 0}header nav a:hover{text-decoration:underline;text-un
 .live .done.on{opacity:1;visibility:visible;transition:opacity .5s}
 
 /* marsh */
-.marsh{background:var(--w);color:#0b0706;--navc:#0b0706}
-.mw{position:relative;min-height:100vh;overflow:hidden;padding:110px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between}
-.mw h2 span{display:block}
-.mw .disp{font-size:min(29.9vw,72vh);line-height:.7;margin:.08em -.03em .1em;white-space:nowrap}
-.mw .first{font-size:min(9vw,18vh);line-height:.8}
-.mt{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px 5vw;align-items:end}
-.mt h3{font-size:clamp(30px,3.6vw,60px);line-height:.88}
-.plates{display:none}
-.live .marsh{height:270vh}.live .mw{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
-.live .plates{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.plates g{will-change:transform}
+.marsh{background:radial-gradient(70% 60% at 50% 62%,#3a2410 0,#140c07 55%,var(--k) 100%);color:var(--w);--navc:var(--w);position:relative}
+.mw{position:relative;min-height:100vh;overflow:hidden;padding:96px var(--pad) 40px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr auto;gap:24px 5vw}
+.mk{grid-column:1/-1;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px}.mk span{background:var(--g);color:var(--k);padding:3px 9px;margin-right:8px}
+.mh{grid-column:1/-1;position:relative;z-index:1}.mh span{display:block}
+.mpre{font-size:clamp(22px,3.4vw,52px);line-height:1;color:var(--g)}
+.mbig{font-size:min(23vw,40vh);line-height:.8;white-space:nowrap;margin-left:-.04em;background:linear-gradient(180deg,#ffe3a1 0,#eda52f 48%,#9c5f18 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mh .al{display:inline}
+.mfig{position:relative;grid-column:2;grid-row:3/5;align-self:end;justify-self:center;width:min(100%,420px)}
+.mimg{width:100%;height:auto;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.mcr{position:absolute;left:30%;top:-7%;width:40%;height:auto;z-index:2;filter:drop-shadow(0 8px 14px #000a)}
+.msd{grid-column:1}.msd .sd{font:700 clamp(44px,6vw,92px)/1.25 "Noto Naskh Arabic","Segoe UI",Tahoma,serif;color:var(--g);text-align:left}.msd p:last-child{font-size:18px;opacity:.8}
+.mf{grid-column:1;display:grid;gap:14px;max-width:440px}.mf li{display:grid;grid-template-columns:6.6rem 1fr;gap:14px;align-items:baseline;border-top:1px solid #eda52f55;padding-top:12px}
+.mf b{font:900 clamp(30px,3vw,44px)/1 Grenze,Georgia,serif;color:var(--g);white-space:nowrap}
+.mq{grid-column:1;font-size:19px;max-width:440px}.mq cite{display:block;font-style:normal;opacity:.65;font-size:15px;margin-top:4px}
+.live .marsh{height:330vh}
+.live .mw{position:sticky;top:0;height:100vh;height:100svh;min-height:0;display:block;padding:0}
+.live .mk{position:absolute;left:var(--pad);top:84px;z-index:4}
+.live .mh{position:absolute;left:0;right:0;top:15vh;text-align:center;z-index:1}
+.live .mbig{display:inline-block;font-size:min(17.5vw,34vh)}.live .mpre{margin-bottom:.15em;text-align:left;padding-left:var(--pad)}
+.live .mh .al{display:inline-block;max-width:0;overflow:hidden;vertical-align:top;transition:max-width .8s cubic-bezier(.2,.9,.2,1)}.live .m-al .al{max-width:1.3em}
+.live .mfig{position:absolute;left:50%;bottom:0;width:auto;height:76vh;aspect-ratio:736/1343;z-index:2;will-change:transform}
+.live .mimg{height:100%;width:100%}
+.live .mcr{will-change:transform,opacity;opacity:0}
+.live .msd,.live .mf,.live .mq{position:absolute;z-index:3;opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.2,1);transform:translateY(24px)}
+.live .msd{right:var(--pad);bottom:23vh}.live .msd .sd{text-align:right}.live .msd p:last-child{text-align:right}
+.live .mf{left:var(--pad);bottom:7vh;width:min(31vw,400px)}
+.live .mq{right:var(--pad);bottom:7vh;width:min(26vw,360px);text-align:right}
+.live .m-sd .msd,.live .m-f .mf,.live .m-f .mq{opacity:1;transform:none}
+.live .mf li{opacity:0;transform:translateX(-18px);transition:opacity .45s,transform .45s}.live .m-f .mf li{opacity:1;transform:none}
+.live .m-f .mf li:nth-child(2){transition-delay:.12s}.live .m-f .mf li:nth-child(3){transition-delay:.24s}
+@media (max-width:760px){
+ .mw{grid-template-columns:1fr}.mfig,.msd,.mf,.mq{grid-column:1;grid-row:auto}
+ .mbig{font-size:21vw}
+ .live .mh{top:150px;transform:none}
+ .live .mfig{height:60vh}
+ .live .msd{top:240px;bottom:auto;right:var(--pad)}.live .msd .sd{font-size:36px}.live .msd p:last-child{font-size:15px}
+ .live .mf{left:var(--pad);right:var(--pad);width:auto;bottom:3vh;background:#0b0706eb;padding:10px 14px 14px;border-top:3px solid var(--g);gap:6px}
+ .live .mf li{grid-template-columns:4.6rem 1fr;font-size:15px;line-height:1.3;padding-top:8px;gap:10px}.live .mf li:first-child{border-top:0;padding-top:0}.live .mf b{font-size:25px}
+ .live .mq{display:none}
+}
 
 /* window */
 .win{background:var(--m);padding:16vh var(--pad) 14vh}
@@ -225,10 +254,16 @@ footer ul{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:600}footer ul a{d
 </section>
 
 <section class="marsh" id="marsh"><div class="mw">
- <h2><span class="first">Mitchell</span><span class="disp">Marsh</span></h2>
- <div class="mt"><h3>Left the IPL. Signed for Hyderabad.</h3><p>The Australia all-rounder retired from the IPL in December 2026. The Kingsmen announced him on 14 December, on a three-year deal.</p><p>“My decision was made for family reasons.”<br><span class="dim">Marsh, on leaving the IPL</span></p></div>
- <svg class="plates" viewBox="700 1180 1242 1580" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="d" x1="0" x2="1" y2="1"><stop stop-color="#ffd784"/><stop offset=".5" stop-color="#eda52f"/><stop offset="1" stop-color="#c47f27"/></linearGradient></defs>
- <g data-d="-1,-.75,-16"><polygon points="1321,1230 1156,1230 1188,1481 773,1268 800,1520 1321,1785" fill="#a5661e"/></g><g data-d="1,-.75,16"><polygon points="1321,1230 1486,1230 1454,1481 1869,1268 1842,1520 1321,1785" fill="url(#d)"/></g><g data-d="-1,.85,14"><polygon points="816,1640 855,1967 950,2052 1192,2708 1128,1914 944,1792 941,1704" fill="#a5661e"/></g><g data-d="1,.85,-14"><polygon points="1826,1640 1787,1967 1692,2052 1450,2708 1514,1914 1698,1792 1701,1704" fill="url(#d)"/></g></svg>
+ <p class="mk"><span>Signed</span> 14 December 2026</p>
+ <h2 class="mh" aria-label="Every Kingdom needs a Marshal"><span class="mpre" aria-hidden="true">Every Kingdom needs a</span><span class="mbig" aria-hidden="true">Marsh<span class="al">al</span></span></h2>
+ <div class="mfig"><img class="mcr" src="img/crown.webp" width="900" height="560" alt=""><img class="mimg" src="img/marsh.webp" width="736" height="1343" alt="Mitchell Marsh in the Hyderabad Kingsmen kit"></div>
+ <div class="msd"><p class="sd" lang="sd" dir="rtl">پنھنجو ماڑھو</p><p>Our own man.</p></div>
+ <ul class="mf">
+  <li><b>14 Dec</b><span>Signed, a day after he retired from the IPL.</span></li>
+  <li><b>3 years</b><span>Reported at $8.4m, the biggest deal in PSL history.</span></li>
+  <li><b>115K</b><span>likes on the club&rsquo;s reveal post.</span></li>
+ </ul>
+ <blockquote class="mq"><p>&ldquo;My decision was made for family reasons.&rdquo;</p><cite>Marsh, on leaving the IPL</cite></blockquote>
 </div></section>
 
 <section class="win" id="window">
@@ -298,7 +333,7 @@ root.classList.add('live')
 const W=[0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0],N=W.length,forge=$('.forge'),ms=$$('.m'),ticks=$$('.ticks i'),tk=$('.ticks'),done=$('.done'),name=$('.name'),lead=$('.lead'),jump=$('.jump'),cv=$('.stage canvas')
 let eng=null,f=-1,fs=-1,t0=0,slow=0,seen=0,last=0,cur=-2
 const prog=s=>{const r=s.parentNode.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
-const mw=$('.mw'),pl=$$('.plates g'),days=$$('.days i'),cal=$('.cal'),sky=$('.sky'),city=$('.city')
+const mw=$('.mw'),mfig=$('.mfig'),mcr=$('.mcr'),mpre=$('.mpre'),days=$$('.days i'),cal=$('.cal'),sky=$('.sky'),city=$('.city')
 function ui(){
  const i=f>=0&&f<N?Math.floor(f):f>=N?N:-1,k=f-Math.floor(f)
  if(i!==cur){ms.forEach((m,j)=>m.classList.toggle('on',j===i));done.classList.toggle('on',i===N);tk.classList.toggle('on',i>=0&&i<N);jump.classList.toggle('on',i>=0&&i<N);cur=i}
@@ -306,9 +341,11 @@ function ui(){
  ticks.forEach((t,j)=>t.style.setProperty('--v',cl(f-j)))
  const o=cl((f+1)/.5);name.style.opacity=1-cl((f+.8)/.35);name.children[0].style.transform=`translateY(${-o*o*60}vh)`;name.children[1].style.transform=`translateY(${o*o*60}vh)`;name.style.visibility=f>-.3?'hidden':'';lead.style.opacity=1-cl((f+1)/.15)
 }
-pl.forEach(g=>g.style.transformOrigin='1321px 1900px')
 function page(){
- const p=prog(mw),o=Math.pow(cl((p-.06)/.62),1.6);pl.forEach(g=>{const[x,y,r]=g.dataset.d.split(',').map(Number);g.style.transform=`translate(${x*o*1250}px,${y*o*1250}px) rotate(${r*o}deg)`})
+ const p=prog(mw),rise=cl((p-.02)/.3),e=1-Math.pow(1-rise,3),drop=cl((p-.4)/.16),d=drop*drop
+ mfig.style.transform=`translate(-50%,${(1-e)*75}%) scale(${.86+e*.14})`
+ mcr.style.transform=`translateY(${(1-d)*-320}%) rotate(${(1-d)*-16}deg)`;mcr.style.opacity=drop>0?1:0
+ mw.classList.toggle('m-al',p>.3);mw.classList.toggle('m-sd',p>.56);mw.classList.toggle('m-f',p>.68);mpre.style.opacity=p>.3?1:.25+cl(p/.3)*.5
  const c=cal.getBoundingClientRect(),n=cl((innerHeight*.92-c.top)/(innerHeight*.62))*days.length;days.forEach((d,i)=>d.classList.toggle('up',i<n))
 }
 /* 700 drones */
