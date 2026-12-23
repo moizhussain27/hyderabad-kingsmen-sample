@@ -92,7 +92,7 @@ header nav a{padding:10px 0}header nav a:hover{text-decoration:underline;text-un
 .live .mk{position:absolute;left:var(--pad);top:84px;z-index:4}
 .live .mh{position:absolute;left:0;right:0;top:15vh;text-align:center;z-index:1}
 .live .mbig{display:inline-block;font-size:min(17.5vw,34vh)}.live .mpre{margin-bottom:.15em;text-align:left;padding-left:var(--pad)}
-.live .mh .al{display:inline-block;max-width:0;overflow:hidden;vertical-align:top;transition:max-width .8s cubic-bezier(.2,.9,.2,1)}.live .m-al .al{max-width:1.3em}
+.live .mh .al{display:inline-block;max-width:0;overflow:hidden;vertical-align:top;transition:max-width .8s cubic-bezier(.2,.9,.2,1)}.live .m-al .al{max-width:2em}
 .live .mfig{position:absolute;left:50%;bottom:0;width:auto;height:76vh;aspect-ratio:736/1343;z-index:2;will-change:transform}
 .live .mimg{height:100%;width:100%}
 .live .mcr{will-change:transform,opacity;opacity:0}
@@ -103,12 +103,12 @@ header nav a{padding:10px 0}header nav a:hover{text-decoration:underline;text-un
 .live .m-sd .msd,.live .m-f .mf,.live .m-f .mq{opacity:1;transform:none}
 .live .mf li{opacity:0;transform:translateX(-18px);transition:opacity .45s,transform .45s}.live .m-f .mf li{opacity:1;transform:none}
 .live .m-f .mf li:nth-child(2){transition-delay:.12s}.live .m-f .mf li:nth-child(3){transition-delay:.24s}
-@media (max-width:760px){
+@media (max-width:1100px){
  .mw{grid-template-columns:1fr}.mfig,.msd,.mf,.mq{grid-column:1;grid-row:auto}
- .mbig{font-size:21vw}
+ .mbig,.live .mbig{font-size:21vw}
  .live .mh{top:150px;transform:none}
  .live .mfig{height:60vh}
- .live .msd{top:240px;bottom:auto;right:var(--pad)}.live .msd .sd{font-size:36px}.live .msd p:last-child{font-size:15px}
+ .live .msd{top:calc(186px + 18vw);bottom:auto;right:var(--pad)}.live .msd .sd{font-size:36px}.live .msd p:last-child{font-size:15px}
  .live .mf{left:var(--pad);right:var(--pad);width:auto;bottom:3vh;background:#0b0706eb;padding:10px 14px 14px;border-top:3px solid var(--g);gap:6px}
  .live .mf li{grid-template-columns:4.6rem 1fr;font-size:15px;line-height:1.3;padding-top:8px;gap:10px}.live .mf li:first-child{border-top:0;padding-top:0}.live .mf b{font-size:25px}
  .live .mq{display:none}
